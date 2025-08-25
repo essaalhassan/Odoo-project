@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="tmpl" xml:space="preserve">
+    <t t-name="project_ai_helper.AITextArea" owl="1">
+        <div class="ai-field">
+            <textarea class="o_input o_field_text"
+                      t-att-readonly="props.readonly"
+                      t-att-placeholder="props.placeholder || ''"
+                      t-on-input="(ev)=>props.update(ev.target.value)"
+                      t-att-value="props.value or ''"/>
+            <div class="ai-tools">
+                <input type="text" class="o_input ai-hint" t-model="state.hint" t-att-placeholder="_t('تلميح للذكاء الاصطناعي (اختياري)')" />
+                <button type="button" class="btn btn-secondary btn-sm" t-on-click="onAskAI">
+                    <t t-esc="_t('اسأل الذكاء الاصطناعي')" />
+                </button>
+                <button type="button" class="btn btn-light btn-sm" t-on-click="startDictation">
+                    🎤 <t t-esc="state.listening ? _t('إيقاف') : _t('إملاء')" />
+                </button>
+            </div>
+
+            <div class="ai-questions" t-if="state.questions.length">
+                <span class="badge rounded-pill text-bg-light ai-q"
+                      t-foreach="state.questions"
+                      t-as="q"
+                      t-key="q"
+                      t-on-click="() => onAskAI(q)">
+                    <t t-esc="q"/>
+                </span>
+            </div>
+
+            <div class="ai-suggestions" t-if="state.suggestions.length">
+                <div class="ai-sugg" t-foreach="state.suggestions" t-as="s" t-key="s">
+                    <div class="ai-sugg-text"><t t-esc="s"/></div>
+                    <div class="ai-sugg-actions">
+                        <button class="btn btn-primary btn-sm" t-on-click="() => useSuggestion(s)"><t t-esc="_t('تأكيد')"/></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-2 small text-muted" t-if="state.loading">
+                <t t-esc="_t('جارٍ توليد الاقتراحات…')"/>
+            </div>
+        </div>
+    </t>
+</templates>

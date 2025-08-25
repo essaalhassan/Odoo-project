@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_ai_res_config_settings_view" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.project.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.view_res_config_settings"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='settings']" position="inside">
+                <div class="app_settings_block" data-string="Project AI Helper" string="Project AI Helper" data-key="project_ai_helper">
+                    <h2>Project AI Helper</h2>
+                    <group>
+                        <field name="project_ai_use_mock"/>
+                        <field name="project_ai_openai_key" password="True" attrs="{'invisible':[('project_ai_use_mock','=',True)]}"/>
+                        <label string="ملاحظة: إن لم تُدخل مفتاح OpenAI أو كان وضع التجريبي مفعّلاً فسيتم استخدام اقتراحات محلية."/>
+                    </group>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

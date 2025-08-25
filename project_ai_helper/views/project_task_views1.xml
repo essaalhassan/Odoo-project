@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- تعديل تبويب الوصف: 5 أقسام + إدارة مرفقات مع ذكاء اصطناعي -->
+    <record id="view_task_form_ai_sections" model="ir.ui.view">
+        <field name="name">project.task.form.ai.sections</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <!-- ✅ استبدال التبويب الصحيح (description_page) -->
+            <xpath expr="//page[@name='description_page']" position="replace">
+                <page name="description_page" string="Description">
+
+                    <group>
+                        <!-- الأقسام الخمسة -->
+                        <separator string="وصف المهمة" colspan="4"/>
+                        <field name="ai_desc" nolabel="1" widget="ai_textarea"
+                               placeholder="وصف المهمة..."
+                               context="{'section': 'desc'}"/>
+
+                        <separator string="المتطلبات" colspan="4"/>
+                        <field name="ai_requirements" nolabel="1" widget="ai_textarea"
+                               placeholder="المتطلبات..."
+                               context="{'section': 'reqs'}"/>
+
+                        <separator string="المرفقات (وصف عام اختياري)" colspan="4"/>
+                        <field name="ai_attachments_notes" nolabel="1" widget="ai_textarea"
+                               placeholder="مثال: قائمة المرفقات وروابطها..."
+                               context="{'section': 'atts'}"/>
+
+                        <separator string="الاحتياجات والتكلفة" colspan="4"/>
+                        <field name="ai_needs_cost" nolabel="1" widget="ai_textarea"
+                               placeholder="الاحتياجات والتكلفة..."
+                               context="{'section': 'needs'}"/>
+
+                        <separator string="معلومات العميل (اختياري)" colspan="4"/>
+                        <field name="ai_client_info" nolabel="1" widget="ai_textarea"
+                               placeholder="اسم العميل:\nرقم العميل:\nإيميل العميل:\nشركة العميل:"
+                               context="{'section': 'client'}"/>
+                    </group>
+
+                    <!-- قسم المرفقات -->
+                    <group string="المرفقات">
+                        <field name="ai_attachment_line_ids" context="{'default_task_id': active_id}">
+                            <tree editable="bottom" string="قائمة المرفقات">
+                                <field name="name" string="اسم الملف"/>
+                                <field name="file" filename="name"/>
+                                <field name="short_desc" string="وصف مختصر (≤5 كلمات)"/>
+                                <button name="action_ai_suggest_desc" type="object"
+                                        string="اقتراح تلقائي" class="btn-secondary"/>
+                            </tree>
+                            <form string="مرفق">
+                                <group>
+                                    <field name="name" string="اسم الملف"/>
+                                    <field name="file" filename="name"/>
+                                    <separator string="وصف مختصر (اختياري)" colspan="2"/>
+                                    <field name="short_desc" widget="ai_textarea"
+                                           placeholder="وصف لا يتجاوز 5 كلمات..."
+                                           context="{'section': 'att_desc'}"/>
+                                </group>
+                            </form>
+                        </field>
+                    </group>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

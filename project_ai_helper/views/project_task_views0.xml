@@ -1,0 +1,35 @@
+<!-- <?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- نرِث فورم المهمة ونستبدل تبويب الوصف بخمسة حقول مع ودجِت AI -->
+    <record id="view_task_form_ai_sections" model="ir.ui.view">
+        <field name="name">project.task.form.ai.sections</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <!-- تبويب الوصف القياسي -->
+            <xpath expr="//page[@name='description']" position="replace">
+                <page name="description" string="Description">
+                    <group>
+                        <group>
+                            <field name="ai_desc" widget="ai_textarea" options="{'no_label': False}" placeholder="وصف المهمة..." context="{'section': 'desc'}">
+                                <attribute name="section">desc</attribute>
+                            </field>
+                            <field name="ai_requirements" widget="ai_textarea" placeholder="المتطلبات..." >
+                                <attribute name="section">reqs</attribute>
+                            </field>
+                            <field name="ai_attachments_notes" widget="ai_textarea" placeholder="المرفقات (وصف)..." >
+                                <attribute name="section">atts</attribute>
+                            </field>
+                            <field name="ai_needs_cost" widget="ai_textarea" placeholder="الاحتياجات والتكلفة..." >
+                                <attribute name="section">needs</attribute>
+                            </field>
+                            <field name="ai_client_info" widget="ai_textarea" placeholder="معلومات العميل (اختياري)..." >
+                                <attribute name="section">client</attribute>
+                            </field>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo> -->

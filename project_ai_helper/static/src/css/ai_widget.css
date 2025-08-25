@@ -1,0 +1,7 @@
+.ai-field { position: relative; }
+.ai-tools { margin-top: .5rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.ai-hint { min-width: 280px; }
+.ai-questions { margin-top: .5rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+.ai-suggestions { margin-top: .75rem; display: grid; gap: .5rem; }
+.ai-sugg { border: 1px solid #e5e7eb; border-radius: .5rem; padding: .5rem; display: flex; justify-content: space-between; align-items: center; }
+.ai-sugg-text { white-space: pre-wrap; }
